@@ -6,70 +6,286 @@
 @section('content')
 
     {{-- ═══════════════════════════════════════════════
-         HERO — Editorial, typographic, institutional
+         HERO — Dynamic Slider (managed via Filament)
     ═══════════════════════════════════════════════ --}}
-    <section class="bg-navy relative overflow-hidden">
-        {{-- Subtle decorative element --}}
-        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-white/[0.02] rounded-full -translate-y-1/2 translate-x-1/3"></div>
+    @php
+        $heroSlides = $slides ?? collect();
+        $heroSettings = $heroSettings ?? \App\Models\HeroSetting::current();
+        $heightConfig = $heroSettings->resolveHeightConfig();
 
-        <div class="relative max-w-editorial mx-auto px-6 lg:px-8 py-24 lg:py-36">
-            <div class="max-w-3xl">
-                {{-- Eyebrow --}}
-                <div class="flex items-center gap-3 mb-8">
-                    <div class="gold-line"></div>
-                    <span class="text-gold text-[11px] font-bold tracking-[0.2em] uppercase">Inscripciones Abiertas</span>
+        // Graceful fallback: one synthetic slide from the current static banner
+        if ($heroSlides->isEmpty()) {
+            $heroSlides = collect([(object)[
+                'eyebrow'           => 'Inscripciones Abiertas',
+                'title'             => 'Formación Jurídica para la',
+                'title_highlight'   => 'Práctica Real',
+                'paragraph'         => 'Cursos especializados en derecho inmobiliario y propiedad horizontal. Clases en vivo, material descargable y certificados digitales verificables.',
+                'image_url'         => asset('images/01-banner-sji-escuela.webp'),
+                'image_alt'         => 'SJI Escuela Jurídica — Banner principal',
+                'display_seconds'   => 6,
+                'btn1_label'        => 'Ver Cursos Disponibles',
+                'btn1_url'          => url('/cursos'),
+                'btn1_style'        => 'gold',
+                'btn2_label'        => 'Verificar Certificado',
+                'btn2_url'          => url('/verificar'),
+                'btn2_style'        => 'outline',
+                'show_text_overlay' => true,
+                'show_logo'         => true,
+                'overlay_opacity'   => null,
+                'custom_logo_path'  => null,
+                'has_btn1'          => true,
+                'has_btn2'          => true,
+            ]]);
+        }
+        $slidesJson = $heroSlides->map(fn($s) => [
+            'display_seconds' => (int) ($s->display_seconds ?? 6),
+        ])->values()->toJson();
+    @endphp
+
+    <section
+        class="bg-navy relative overflow-hidden flex flex-col justify-center {{ $heightConfig['class'] }}"
+        @if(!empty($heightConfig['style'])) style="{{ $heightConfig['style'] }}" @endif
+        x-data="heroSlider({{ $slidesJson }})"
+        x-init="init()"
+        @mouseenter="pause()"
+        @mouseleave="resume()"
+        aria-label="Banner principal"
+        aria-live="polite"
+    >
+        {{-- ── Slides ─────────────────────────────────────── --}}
+        @foreach ($heroSlides as $index => $slide)
+            @php
+                $effectiveOverlay = $slide->overlay_opacity !== null
+                    ? (int) $slide->overlay_opacity
+                    : (int) ($heroSettings->overlay_opacity ?? 35);
+                $overlayPct = max(0, min(100, $effectiveOverlay));
+                $overlayDecimal = $overlayPct / 100;
+
+                // Navy gradient alpha values based on chosen opacity percentage
+                $fromAlpha   = round(min(1.0, $overlayDecimal * 1.35), 2);
+                $viaAlpha    = round(min(1.0, $overlayDecimal * 0.75), 2);
+                $toAlpha     = round(min(1.0, $overlayDecimal * 0.20), 2);
+                $bottomAlpha = round(min(1.0, $overlayDecimal * 0.60), 2);
+
+                // Logo determination (centralized in Ajustes del Hero)
+                $shouldShowLogo = $heroSettings->show_logo ?? true;
+                $slideLogoUrl   = $shouldShowLogo ? $heroSettings->effective_logo_url : null;
+            @endphp
+            <div
+                class="{{ $index === 0 ? 'relative flex-1' : 'absolute inset-0' }} w-full min-h-[inherit] flex flex-col justify-center transition-opacity duration-1000 ease-in-out"
+                x-show="current === {{ $index }}"
+                x-cloak
+                role="group"
+                aria-roledescription="slide"
+                aria-label="Slide {{ $index + 1 }} de {{ $heroSlides->count() }}"
+            >
+                {{-- Background Image & Configurable Navy Overlay (always spans 100% of banner height) --}}
+                <div class="absolute inset-0 z-0 pointer-events-none select-none">
+                    <img
+                        src="{{ $slide->image_url }}"
+                        alt="{{ $slide->image_alt }}"
+                        class="w-full h-full object-cover object-right lg:object-center opacity-100"
+                        @if($index === 0) loading="eager" fetchpriority="high" @else loading="lazy" @endif
+                    >
+                    @if($overlayPct > 0)
+                        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to right, rgba(11,23,38,{{ $fromAlpha }}) 0%, rgba(11,23,38,{{ $viaAlpha }}) 55%, rgba(11,23,38,{{ $toAlpha }}) 100%);"></div>
+                        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to top, rgba(11,23,38,{{ $bottomAlpha }}) 0%, transparent 60%);"></div>
+                    @endif
                 </div>
 
-                {{-- Display Heading --}}
-                <h1 class="font-display text-4xl sm:text-5xl lg:text-[64px] text-white leading-[1.1] mb-8 tracking-tight">
-                    Formación Jurídica<br>
-                    para la <em class="text-gold not-italic">Práctica Real</em>
-                </h1>
+                {{-- Decorative circle --}}
+                <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-white/[0.02] rounded-full -translate-y-1/2 translate-x-1/3 z-0 pointer-events-none"></div>
 
-                {{-- Subhead --}}
-                <p class="text-lg lg:text-xl text-gray-400 leading-relaxed mb-10 max-w-2xl font-light">
-                    Cursos especializados en derecho inmobiliario y propiedad horizontal.
-                    Clases en vivo, material descargable y certificados digitales verificables.
-                </p>
+                {{-- Content --}}
+                <div class="relative z-10 max-w-editorial mx-auto px-6 lg:px-8 w-full {{ $heightConfig['padding'] }}">
 
-                {{-- CTAs --}}
-                <div class="flex flex-wrap gap-4">
-                    <a href="{{ url('/cursos') }}" class="btn-gold">
-                        Ver Cursos Disponibles
-                    </a>
-                    <a href="{{ url('/verificar') }}" class="btn-outline !border-white/30 !text-white hover:!bg-white/10 hover:!border-white/50">
-                        Verificar Certificado
-                    </a>
+                    {{-- Logo --}}
+                    @if ($shouldShowLogo && $slideLogoUrl)
+                        <div class="mb-8">
+                            <img src="{{ $slideLogoUrl }}"
+                                 alt="SJI Escuela Jurídica"
+                                 style="height: {{ $heroSettings->logo_height_px ?? 48 }}px;"
+                                 class="w-auto object-contain drop-shadow-md">
+                        </div>
+                    @endif
+
+                    {{-- Text overlay --}}
+                    @if ($slide->show_text_overlay ?? true)
+                        <div class="max-w-3xl">
+                            {{-- Eyebrow --}}
+                            @if (!empty($slide->eyebrow))
+                                <div class="flex items-center gap-3 mb-8">
+                                    <div class="gold-line"></div>
+                                    <span class="text-gold text-[11px] font-bold tracking-[0.2em] uppercase">
+                                        {{ $slide->eyebrow }}
+                                    </span>
+                                </div>
+                            @endif
+
+                            {{-- Heading --}}
+                            <h1 class="font-display text-4xl sm:text-5xl lg:text-[64px] text-white leading-[1.1] mb-8 tracking-tight">
+                                {{ $slide->title }}
+                                @if (!empty($slide->title_highlight))
+                                    <br><em class="text-gold not-italic">{{ $slide->title_highlight }}</em>
+                                @endif
+                            </h1>
+
+                            {{-- Paragraph --}}
+                            @if (!empty($slide->paragraph))
+                                <p class="text-lg lg:text-xl text-gray-400 leading-relaxed mb-10 max-w-2xl font-light">
+                                    {{ $slide->paragraph }}
+                                </p>
+                            @endif
+
+                            {{-- CTAs --}}
+                            @php
+                                $hasBtn1 = !empty($slide->btn1_label) && !empty($slide->btn1_url);
+                                $hasBtn2 = !empty($slide->btn2_label) && !empty($slide->btn2_url);
+                            @endphp
+                            @if ($hasBtn1 || $hasBtn2)
+                                <div class="flex flex-wrap gap-4">
+                                    @if ($hasBtn1)
+                                        <a href="{{ $slide->btn1_url }}"
+                                           class="{{ $slide->btn1_style === 'gold' ? 'btn-gold' : 'btn-outline !border-white/30 !text-white hover:!bg-white/10 hover:!border-white/50' }}">
+                                            {{ $slide->btn1_label }}
+                                        </a>
+                                    @endif
+                                    @if ($hasBtn2)
+                                        <a href="{{ $slide->btn2_url }}"
+                                           class="{{ $slide->btn2_style === 'gold' ? 'btn-gold' : 'btn-outline !border-white/30 !text-white hover:!bg-white/10 hover:!border-white/50' }}">
+                                            {{ $slide->btn2_label }}
+                                        </a>
+                                    @endif
+                                </div>
+                            @endif
+                        </div>
+                    @endif
                 </div>
             </div>
+        @endforeach
 
-            {{-- Value propositions --}}
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 mt-20 pt-12 border-t border-white/10">
-                <div class="flex items-start gap-4">
-                    <div class="w-10 h-10 border border-gold/30 rounded-subtle flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                    </div>
-                    <div>
-                        <h3 class="text-white text-sm font-semibold mb-1">Certificados Verificables</h3>
-                        <p class="text-gray-500 text-sm leading-relaxed">Diplomas con código QR y verificación pública.</p>
-                    </div>
-                </div>
-                <div class="flex items-start gap-4">
-                    <div class="w-10 h-10 border border-gold/30 rounded-subtle flex items-center justify-center flex-shrink-0">
+        {{-- ── Navigation Dots (only when > 1 slide) ──── --}}
+        @if ($heroSlides->count() > 1)
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2" role="tablist" aria-label="Navegación de slides">
+                @foreach ($heroSlides as $index => $slide)
+                    <button
+                        role="tab"
+                        :aria-selected="current === {{ $index }}"
+                        :aria-label="'Ir al slide {{ $index + 1 }}'"
+                        @click="goTo({{ $index }})"
+                        class="transition-all duration-300 rounded-full"
+                        :class="current === {{ $index }}
+                            ? 'w-6 h-2 bg-gold'
+                            : 'w-2 h-2 bg-white/40 hover:bg-white/70'"
+                    ></button>
+                @endforeach
+
+                {{-- Pause / Play --}}
+                <button
+                    @click="togglePause()"
+                    class="ml-3 text-white/50 hover:text-white transition-colors"
+                    :aria-label="paused ? 'Reanudar carrusel' : 'Pausar carrusel'"
+                    :title="paused ? 'Reanudar' : 'Pausar'"
+                >
+                    <svg x-show="!paused" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+                    </svg>
+                    <svg x-show="paused" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7L8 5z"/>
+                    </svg>
+                </button>
+            </div>
+        @endif
+    </section>
+
+    {{-- ── heroSlider Alpine component ─────────────────── --}}
+    <script>
+        function heroSlider(slides) {
+            return {
+                slides:  slides,          // [{ display_seconds: n }, ...]
+                current: 0,
+                paused:  false,
+                _timer:  null,
+                _reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+
+                init() {
+                    if (this.slides.length > 1 && !this._reducedMotion) {
+                        this._schedule();
+                    }
+                },
+
+                _schedule() {
+                    const seconds = (this.slides[this.current]?.display_seconds ?? 6) * 1000;
+                    clearTimeout(this._timer);
+                    this._timer = setTimeout(() => {
+                        if (!this.paused) this.next();
+                    }, seconds);
+                },
+
+                next() {
+                    this.current = (this.current + 1) % this.slides.length;
+                    this._schedule();
+                },
+
+                goTo(index) {
+                    this.current = index;
+                    if (!this.paused) this._schedule();
+                },
+
+                pause()  { this.paused = true;  clearTimeout(this._timer); },
+                resume() { this.paused = false; this._schedule(); },
+                togglePause() {
+                    this.paused ? this.resume() : this.pause();
+                },
+            };
+        }
+    </script>
+
+
+    {{-- ═══════════════════════════════════════════════
+         METRICS BAR — Social Proof & Credibility
+    ═══════════════════════════════════════════════ --}}
+    <section class="bg-white border-b border-gray-200/60 py-14 lg:py-16 sji-reveal">
+        <div class="max-w-editorial mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+                {{-- Metric 1 --}}
+                <div class="flex items-start gap-4 group">
+                    <div class="w-12 h-12 rounded-subtle bg-navy flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                     </div>
                     <div>
-                        <h3 class="text-white text-sm font-semibold mb-1">Clases en Vivo</h3>
-                        <p class="text-gray-500 text-sm leading-relaxed">Formación en directo por Google Meet con docentes especializados.</p>
+                        <h3 class="text-ink font-bold text-sm mb-1">100% En Vivo</h3>
+                        <p class="text-gray-500 text-[13px] leading-relaxed">Clases interactivas en directo con resolución de casos en tiempo real.</p>
                     </div>
                 </div>
-                <div class="flex items-start gap-4">
-                    <div class="w-10 h-10 border border-gold/30 rounded-subtle flex items-center justify-center flex-shrink-0">
+                {{-- Metric 2 --}}
+                <div class="flex items-start gap-4 group">
+                    <div class="w-12 h-12 rounded-subtle bg-navy flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                     </div>
                     <div>
-                        <h3 class="text-white text-sm font-semibold mb-1">Material Descargable</h3>
-                        <p class="text-gray-500 text-sm leading-relaxed">Lecturas y presentaciones organizadas por sesión.</p>
+                        <h3 class="text-ink font-bold text-sm mb-1">Normativa Vigente</h3>
+                        <p class="text-gray-500 text-[13px] leading-relaxed">Actualizado con la jurisprudencia más reciente y el régimen legal colombiano.</p>
+                    </div>
+                </div>
+                {{-- Metric 3 --}}
+                <div class="flex items-start gap-4 group">
+                    <div class="w-12 h-12 rounded-subtle bg-navy flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-ink font-bold text-sm mb-1">Certificación QR</h3>
+                        <p class="text-gray-500 text-[13px] leading-relaxed">Diplomas con código único verificables públicamente por terceros.</p>
+                    </div>
+                </div>
+                {{-- Metric 4 --}}
+                <div class="flex items-start gap-4 group">
+                    <div class="w-12 h-12 rounded-subtle bg-navy flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-ink font-bold text-sm mb-1">Docencia Experta</h3>
+                        <p class="text-gray-500 text-[13px] leading-relaxed">Abogados y directores con ejercicio litigioso y administrativo comprobado.</p>
                     </div>
                 </div>
             </div>
@@ -82,7 +298,7 @@
     <section class="bg-ivory py-24">
         <div class="max-w-editorial mx-auto px-6 lg:px-8">
             {{-- Section Header --}}
-            <div class="mb-16">
+            <div class="mb-16 sji-reveal">
                 <div class="flex items-center gap-3 mb-4">
                     <div class="gold-line"></div>
                     <span class="text-gold text-[11px] font-bold tracking-[0.2em] uppercase">Programas Académicos</span>
@@ -95,7 +311,7 @@
             {{-- Course Grid --}}
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 @forelse ($courses as $course)
-                    <a href="{{ route('courses.show', $course->slug) }}" class="card-editorial group block overflow-hidden">
+                    <a href="{{ route('courses.show', $course->slug) }}" class="card-editorial group block overflow-hidden sji-reveal">
                         {{-- Cover --}}
                         <div class="h-48 bg-navy relative overflow-hidden">
                             @if ($course->cover_image_path)
@@ -176,25 +392,281 @@
     </section>
 
     {{-- ═══════════════════════════════════════════════
-         CTA — Asesoría, editorial composition
+         BENTO GRID — «Por Qué Formarse en SJI»
     ═══════════════════════════════════════════════ --}}
-    <section class="bg-white py-24">
+    <section id="por-que-sji" class="bg-white py-24 lg:py-32">
+        <div class="max-w-editorial mx-auto px-6 lg:px-8">
+            {{-- Section Header --}}
+            <div class="mb-16 sji-reveal">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="gold-line"></div>
+                    <span class="text-gold text-[11px] font-bold tracking-[0.2em] uppercase">Diferenciadores Clave</span>
+                </div>
+                <h2 class="font-display text-3xl lg:text-[42px] text-ink leading-tight tracking-tight max-w-2xl">
+                    Educación Jurídica Pensada para el Ejercicio Profesional
+                </h2>
+            </div>
+
+            {{-- Asymmetric Bento Grid --}}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-5">
+                {{-- Block 1: Large — Casos Reales --}}
+                <div class="lg:col-span-7 sji-reveal">
+                    <div class="bento-shell h-full">
+                        <div class="bento-core bg-navy p-8 lg:p-10 flex flex-col justify-between min-h-[280px]">
+                            <div>
+                                <span class="inline-block text-gold text-[10px] font-bold tracking-[0.2em] uppercase border border-gold/20 rounded-full px-3 py-1 mb-6">Metodología</span>
+                                <h3 class="font-display text-2xl lg:text-[28px] text-white leading-snug mb-4">Enfoque en Casos Reales</h3>
+                                <p class="text-gray-400 text-[15px] leading-relaxed max-w-lg">Análisis de asambleas reales, conflictos de copropietarios y contratos de arrendamiento complejos. Aprendes resolviendo los mismos escenarios que enfrentarás en la práctica.</p>
+                            </div>
+                            <div class="flex items-center gap-3 mt-8 pt-6 border-t border-white/10">
+                                <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V9a2 2 0 012-2h2a2 2 0 012 2v9a2 2 0 01-2 2h-2z"/></svg>
+                                <span class="text-white/60 text-sm font-medium">Casos reales de jurisprudencia colombiana</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Block 2: Small — Documentos Descargables --}}
+                <div class="lg:col-span-5 sji-reveal">
+                    <div class="bento-shell h-full">
+                        <div class="bento-core bg-ivory p-8 lg:p-10 flex flex-col justify-between min-h-[280px]">
+                            <div>
+                                <span class="inline-block text-gold text-[10px] font-bold tracking-[0.2em] uppercase border border-gold/20 rounded-full px-3 py-1 mb-6">Recursos</span>
+                                <h3 class="font-display text-2xl text-ink leading-snug mb-4">Documentos y Minutas Descargables</h3>
+                                <p class="text-gray-500 text-[15px] leading-relaxed">Plantillas editables de actas, reglamentos y demandas listas para uso profesional inmediato.</p>
+                            </div>
+                            <div class="flex items-center gap-3 mt-8 pt-6 border-t border-gray-300/50">
+                                <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                <span class="text-gray-400 text-sm font-medium">Formatos listos para descargar</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Block 3: Small — Docentes que Litigan --}}
+                <div class="lg:col-span-5 sji-reveal">
+                    <div class="bento-shell h-full">
+                        <div class="bento-core bg-ivory p-8 lg:p-10 flex flex-col justify-between min-h-[260px]">
+                            <div>
+                                <span class="inline-block text-gold text-[10px] font-bold tracking-[0.2em] uppercase border border-gold/20 rounded-full px-3 py-1 mb-6">Docentes</span>
+                                <h3 class="font-display text-2xl text-ink leading-snug mb-4">Docentes que Litigan y Administran</h3>
+                                <p class="text-gray-500 text-[15px] leading-relaxed">No solo teóricos, sino profesionales en ejercicio activo con despachos propios y carteras de clientes reales.</p>
+                            </div>
+                            <div class="flex items-center gap-3 mt-8 pt-6 border-t border-gray-300/50">
+                                <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                                <span class="text-gray-400 text-sm font-medium">Experiencia profesional verificable</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Block 4: Large — Certificación QR --}}
+                <div class="lg:col-span-7 sji-reveal">
+                    <div class="bento-shell h-full">
+                        <div class="bento-core bg-navy p-8 lg:p-10 flex flex-col justify-between min-h-[260px]">
+                            <div>
+                                <span class="inline-block text-gold text-[10px] font-bold tracking-[0.2em] uppercase border border-gold/20 rounded-full px-3 py-1 mb-6">Certificación</span>
+                                <h3 class="font-display text-2xl lg:text-[28px] text-white leading-snug mb-4">Validación Institucional Inmediata</h3>
+                                <p class="text-gray-400 text-[15px] leading-relaxed max-w-lg">Diploma digital oficial con código QR y validación pública instantánea. Cualquier tercero puede verificar la autenticidad de su certificado en línea.</p>
+                            </div>
+                            <div class="flex items-center gap-3 mt-8 pt-6 border-t border-white/10">
+                                <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                <a href="{{ url('/verificar') }}" class="text-gold text-sm font-semibold hover:text-gold-200 transition-colors">Verificar un certificado →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- ═══════════════════════════════════════════════
+         B2B — Capacitación Corporativa
+    ═══════════════════════════════════════════════ --}}
+    <section id="formacion-empresas" class="bg-ivory py-24 lg:py-32 sji-reveal">
+        <div class="max-w-editorial mx-auto px-6 lg:px-8">
+            <div class="bg-navy rounded-card overflow-hidden relative">
+                {{-- Decorative gold line --}}
+                <div class="absolute top-0 left-0 right-0 h-[2px] bg-gold"></div>
+                {{-- Decorative circle --}}
+                <div class="absolute -bottom-20 -right-20 w-[300px] h-[300px] bg-gold/[0.04] rounded-full pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
+                    {{-- Left: Content --}}
+                    <div class="p-10 lg:p-16 relative z-10">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="gold-line"></div>
+                            <span class="text-gold text-[11px] font-bold tracking-[0.2em] uppercase">Formación para Empresas</span>
+                        </div>
+                        <h2 class="font-display text-3xl lg:text-[38px] text-white leading-tight tracking-tight mb-6">
+                            Capacite a su Consejo de Administración o Equipo Legal
+                        </h2>
+                        <p class="text-gray-400 text-[15px] leading-relaxed mb-8 max-w-lg">
+                            Diseñamos programas a la medida para conjuntos residenciales, inmobiliarias, firmas de abogados y constructoras en toda Colombia.
+                        </p>
+                        <ul class="space-y-3 mb-10">
+                            <li class="flex items-center gap-3 text-gray-300 text-sm">
+                                <span class="w-1.5 h-1.5 bg-gold rounded-full shrink-0"></span>
+                                Programas personalizados según la necesidad de su organización
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-300 text-sm">
+                                <span class="w-1.5 h-1.5 bg-gold rounded-full shrink-0"></span>
+                                Certificación grupal con diplomas individuales verificables
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-300 text-sm">
+                                <span class="w-1.5 h-1.5 bg-gold rounded-full shrink-0"></span>
+                                Horarios flexibles adaptados a la operación de su empresa
+                            </li>
+                        </ul>
+                        <a href="https://wa.me/573001234567?text=Hola%2C%20quisiera%20información%20sobre%20capacitación%20corporativa%20para%20mi%20empresa" target="_blank" class="btn-gold inline-flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+                            Solicitar Propuesta Institucional
+                        </a>
+                    </div>
+
+                    {{-- Right: Visual summary --}}
+                    <div class="hidden lg:flex items-center justify-center p-12 relative">
+                        <div class="grid grid-cols-2 gap-4 w-full max-w-xs">
+                            <div class="bg-white/[0.06] border border-white/10 rounded-card p-5 text-center">
+                                <span class="block font-display text-3xl text-gold mb-1">+50</span>
+                                <span class="text-gray-500 text-[11px] font-semibold uppercase tracking-wider">Organizaciones</span>
+                            </div>
+                            <div class="bg-white/[0.06] border border-white/10 rounded-card p-5 text-center">
+                                <span class="block font-display text-3xl text-gold mb-1">98%</span>
+                                <span class="text-gray-500 text-[11px] font-semibold uppercase tracking-wider">Satisfacción</span>
+                            </div>
+                            <div class="col-span-2 bg-white/[0.06] border border-white/10 rounded-card p-5 text-center">
+                                <span class="block font-display text-3xl text-gold mb-1">100%</span>
+                                <span class="text-gray-500 text-[11px] font-semibold uppercase tracking-wider">Programas a la Medida</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- ═══════════════════════════════════════════════
+         FAQ — Preguntas Frecuentes (Alpine.js Accordion)
+    ═══════════════════════════════════════════════ --}}
+    <section id="preguntas-frecuentes" class="bg-white py-24 lg:py-32">
+        <div class="max-w-editorial mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                {{-- Left: Header --}}
+                <div class="lg:col-span-4 sji-reveal">
+                    <div class="lg:sticky lg:top-[120px]">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="gold-line"></div>
+                            <span class="text-gold text-[11px] font-bold tracking-[0.2em] uppercase">Soporte</span>
+                        </div>
+                        <h2 class="font-display text-3xl lg:text-[38px] text-ink leading-tight tracking-tight mb-6">
+                            Preguntas Frecuentes
+                        </h2>
+                        <p class="text-gray-500 text-[15px] leading-relaxed mb-8">
+                            Respondemos las dudas más comunes antes de que tenga que preguntar.
+                        </p>
+                        <a href="https://wa.me/573001234567?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20los%20cursos" target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold text-[#25D366] hover:text-[#1fb855] transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+                            ¿Otra pregunta? Escríbanos
+                        </a>
+                    </div>
+                </div>
+
+                {{-- Right: Accordion --}}
+                <div class="lg:col-span-8 sji-reveal" x-data="{ active: null }">
+                    <div class="space-y-3">
+                        {{-- FAQ 1 --}}
+                        <div class="border border-gray-200/80 rounded-card overflow-hidden transition-colors" :class="active === 1 ? 'border-gold/40 bg-ivory/50' : 'bg-white'">
+                            <button @click="active = active === 1 ? null : 1" class="w-full flex items-center justify-between p-6 text-left group">
+                                <span class="font-semibold text-ink text-[15px] pr-4">¿Qué sucede si no puedo asistir a una clase en vivo?</span>
+                                <span class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center shrink-0 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" :class="active === 1 ? 'bg-gold border-gold rotate-180' : 'group-hover:border-gold/50'">
+                                    <svg class="w-4 h-4 transition-colors" :class="active === 1 ? 'text-white' : 'text-gray-400'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                </span>
+                            </button>
+                            <div x-show="active === 1" x-collapse x-cloak class="px-6 pb-6">
+                                <p class="text-gray-500 text-[14px] leading-relaxed">El material de soporte, las diapositivas y las guías del docente quedan alojados en su Aula Virtual de por vida. Podrá revisar todo el contenido de cada sesión en cualquier momento.</p>
+                            </div>
+                        </div>
+
+                        {{-- FAQ 2 --}}
+                        <div class="border border-gray-200/80 rounded-card overflow-hidden transition-colors" :class="active === 2 ? 'border-gold/40 bg-ivory/50' : 'bg-white'">
+                            <button @click="active = active === 2 ? null : 2" class="w-full flex items-center justify-between p-6 text-left group">
+                                <span class="font-semibold text-ink text-[15px] pr-4">¿Qué validez legal tiene el certificado emitido?</span>
+                                <span class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center shrink-0 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" :class="active === 2 ? 'bg-gold border-gold rotate-180' : 'group-hover:border-gold/50'">
+                                    <svg class="w-4 h-4 transition-colors" :class="active === 2 ? 'text-white' : 'text-gray-400'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                </span>
+                            </button>
+                            <div x-show="active === 2" x-collapse x-cloak class="px-6 pb-6">
+                                <p class="text-gray-500 text-[14px] leading-relaxed">Se expide como certificación oficial de educación continua bajo los términos de la Ley colombiana, con código único QR y validación pública en línea. Cualquier tercero puede verificar su autenticidad en nuestra plataforma.</p>
+                            </div>
+                        </div>
+
+                        {{-- FAQ 3 --}}
+                        <div class="border border-gray-200/80 rounded-card overflow-hidden transition-colors" :class="active === 3 ? 'border-gold/40 bg-ivory/50' : 'bg-white'">
+                            <button @click="active = active === 3 ? null : 3" class="w-full flex items-center justify-between p-6 text-left group">
+                                <span class="font-semibold text-ink text-[15px] pr-4">¿Qué métodos de pago reciben en Colombia?</span>
+                                <span class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center shrink-0 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" :class="active === 3 ? 'bg-gold border-gold rotate-180' : 'group-hover:border-gold/50'">
+                                    <svg class="w-4 h-4 transition-colors" :class="active === 3 ? 'text-white' : 'text-gray-400'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                </span>
+                            </button>
+                            <div x-show="active === 3" x-collapse x-cloak class="px-6 pb-6">
+                                <p class="text-gray-500 text-[14px] leading-relaxed">Pagos seguros mediante Bold con PSE, tarjetas de crédito/débito, Nequi y Botón Bancolombia sin cargos adicionales. El proceso de pago es 100% en línea y seguro.</p>
+                            </div>
+                        </div>
+
+                        {{-- FAQ 4 --}}
+                        <div class="border border-gray-200/80 rounded-card overflow-hidden transition-colors" :class="active === 4 ? 'border-gold/40 bg-ivory/50' : 'bg-white'">
+                            <button @click="active = active === 4 ? null : 4" class="w-full flex items-center justify-between p-6 text-left group">
+                                <span class="font-semibold text-ink text-[15px] pr-4">¿Los cursos son solo para abogados?</span>
+                                <span class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center shrink-0 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" :class="active === 4 ? 'bg-gold border-gold rotate-180' : 'group-hover:border-gold/50'">
+                                    <svg class="w-4 h-4 transition-colors" :class="active === 4 ? 'text-white' : 'text-gray-400'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                </span>
+                            </button>
+                            <div x-show="active === 4" x-collapse x-cloak class="px-6 pb-6">
+                                <p class="text-gray-500 text-[14px] leading-relaxed">No. Nuestros programas están estructurados para que administradores de propiedad horizontal, contadores, miembros de consejo y copropietarios adquieran criterio jurídico aplicable sin tecnicismos innecesarios.</p>
+                            </div>
+                        </div>
+
+                        {{-- FAQ 5 --}}
+                        <div class="border border-gray-200/80 rounded-card overflow-hidden transition-colors" :class="active === 5 ? 'border-gold/40 bg-ivory/50' : 'bg-white'">
+                            <button @click="active = active === 5 ? null : 5" class="w-full flex items-center justify-between p-6 text-left group">
+                                <span class="font-semibold text-ink text-[15px] pr-4">¿Cómo accedo al aula una vez realizado el pago?</span>
+                                <span class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center shrink-0 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" :class="active === 5 ? 'bg-gold border-gold rotate-180' : 'group-hover:border-gold/50'">
+                                    <svg class="w-4 h-4 transition-colors" :class="active === 5 ? 'text-white' : 'text-gray-400'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                </span>
+                            </button>
+                            <div x-show="active === 5" x-collapse x-cloak class="px-6 pb-6">
+                                <p class="text-gray-500 text-[14px] leading-relaxed">El acceso se habilita inmediatamente. Recibirá un correo con sus credenciales y podrá ingresar a «Mis Cursos» en cualquier momento desde su navegador.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- ═══════════════════════════════════════════════
+         CTA — Asesoría Académica Personalizada
+    ═══════════════════════════════════════════════ --}}
+    <section class="bg-ivory py-24 sji-reveal">
         <div class="max-w-editorial mx-auto px-6 lg:px-8">
             <div class="bg-navy rounded-card p-12 lg:p-20 relative overflow-hidden">
                 {{-- Decorative gold line --}}
                 <div class="absolute top-0 left-0 right-0 h-[2px] bg-gold"></div>
+                {{-- Decorative element --}}
+                <div class="absolute -top-16 -right-16 w-[250px] h-[250px] bg-gold/[0.03] rounded-full pointer-events-none"></div>
 
-                <div class="max-w-2xl mx-auto text-center relative">
-                    <span class="text-gold text-[11px] font-bold tracking-[0.2em] uppercase mb-6 block">Asesoría Jurídica</span>
+                <div class="max-w-2xl mx-auto text-center relative z-10">
+                    <span class="text-gold text-[11px] font-bold tracking-[0.2em] uppercase mb-6 block">Asesoría Académica</span>
                     <h2 class="font-display text-3xl lg:text-4xl text-white leading-tight mb-6">
-                        ¿Necesitas orientación<br>personalizada?
+                        ¿Tiene dudas sobre qué programa<br class="hidden sm:block"> se adapta a sus necesidades?
                     </h2>
-                    <p class="text-gray-400 leading-relaxed mb-10">
-                        Nuestro equipo de abogados especializados puede ayudarte con consultas en propiedad horizontal, derecho inmobiliario y más.
+                    <p class="text-gray-400 leading-relaxed mb-10 text-[15px]">
+                        Nuestros asesores jurídicos y académicos le orientan sin costo en la elección de su plan de formación.
                     </p>
-                    <a href="https://wa.me/573001234567?text=Hola%2C%20necesito%20asesoría%20jurídica" target="_blank" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1fb855] text-white font-semibold text-sm px-8 py-3 rounded-subtle transition-colors duration-200">
+                    <a href="https://wa.me/573001234567?text=Hola%2C%20quisiera%20asesoría%20para%20elegir%20el%20programa%20adecuado" target="_blank" class="inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#1fb855] text-white font-semibold text-sm px-8 py-3.5 rounded-subtle transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:translate-y-[-1px] hover:shadow-lg hover:shadow-[#25D366]/20">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
-                        Hablar con un Abogado
+                        Hablar con un Asesor Académico
                     </a>
                 </div>
             </div>
@@ -202,3 +674,24 @@
     </section>
 
 @endsection
+
+@push('scripts')
+<script>
+    /* ── Scroll Reveal via IntersectionObserver ── */
+    document.addEventListener('DOMContentLoaded', function() {
+        const reveals = document.querySelectorAll('.sji-reveal');
+        if (!reveals.length) return;
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('sji-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        reveals.forEach(function(el) { observer.observe(el); });
+    });
+</script>
+@endpush

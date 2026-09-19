@@ -188,6 +188,60 @@
                             </div>
                         </div>
                     @endif
+                    {{-- Graduate Profile / Benefits --}}
+                    <div class="sji-reveal">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="gold-line"></div>
+                            <span class="text-gold text-[11px] font-bold tracking-[0.2em] uppercase">Perfil del Egresado</span>
+                        </div>
+                        <h2 class="font-display text-2xl text-ink mb-6">¿Qué habilidades adquirirá?</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="card-editorial p-5">
+                                <div class="flex items-start gap-3">
+                                    <span class="w-6 h-6 bg-gold/10 rounded-subtle flex items-center justify-center shrink-0 mt-0.5">
+                                        <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    </span>
+                                    <div>
+                                        <h4 class="font-semibold text-ink text-sm mb-1">Criterio Jurídico Aplicable</h4>
+                                        <p class="text-xs text-gray-500 leading-relaxed">Capacidad para analizar conflictos con fundamento legal y proponer soluciones concretas.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-editorial p-5">
+                                <div class="flex items-start gap-3">
+                                    <span class="w-6 h-6 bg-gold/10 rounded-subtle flex items-center justify-center shrink-0 mt-0.5">
+                                        <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    </span>
+                                    <div>
+                                        <h4 class="font-semibold text-ink text-sm mb-1">Dominio de Normativa Vigente</h4>
+                                        <p class="text-xs text-gray-500 leading-relaxed">Conocimiento actualizado del régimen legal colombiano aplicable a su área.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-editorial p-5">
+                                <div class="flex items-start gap-3">
+                                    <span class="w-6 h-6 bg-gold/10 rounded-subtle flex items-center justify-center shrink-0 mt-0.5">
+                                        <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    </span>
+                                    <div>
+                                        <h4 class="font-semibold text-ink text-sm mb-1">Herramientas Prácticas</h4>
+                                        <p class="text-xs text-gray-500 leading-relaxed">Plantillas, minutas y formatos listos para uso profesional inmediato.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-editorial p-5">
+                                <div class="flex items-start gap-3">
+                                    <span class="w-6 h-6 bg-gold/10 rounded-subtle flex items-center justify-center shrink-0 mt-0.5">
+                                        <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    </span>
+                                    <div>
+                                        <h4 class="font-semibold text-ink text-sm mb-1">Certificación Verificable</h4>
+                                        <p class="text-xs text-gray-500 leading-relaxed">Diploma digital con código QR validable públicamente por empleadores y terceros.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 {{-- Right: Sidebar --}}
@@ -207,6 +261,24 @@
                             </div>
                         </div>
                     @endif
+
+                    {{-- QR Certificate Guarantee --}}
+                    <div class="card-editorial p-6 border-gold/20">
+                        <h3 class="text-[11px] font-bold text-gold/80 mb-5 uppercase tracking-[0.15em]">Certificación Digital</h3>
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-10 h-10 bg-navy rounded-subtle flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-sm text-ink font-semibold mb-1">Diploma con código QR</p>
+                                <p class="text-xs text-gray-500 leading-relaxed">Verificable públicamente por cualquier tercero en nuestra plataforma.</p>
+                            </div>
+                        </div>
+                        <a href="{{ url('/verificar') }}" class="text-[12px] font-bold text-gold uppercase tracking-wider hover:text-gold-600 transition-colors flex items-center gap-1">
+                            Verificar un certificado
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
 
                     {{-- Payment methods --}}
                     <div class="card-editorial p-6">

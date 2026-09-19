@@ -54,3 +54,4 @@ openspec/
 # Build artifacts
 /public/build/
 /public/hot
+/public/storage

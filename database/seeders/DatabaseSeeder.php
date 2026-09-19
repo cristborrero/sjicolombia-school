@@ -200,5 +200,9 @@ class DatabaseSeeder extends Seeder
             $certificateService = app(\App\Services\CertificateService::class);
             $certificateService->issueForEnrollment($studentEnrollment);
         }
+
+        // ─── Hero Slides ─────────────────────────────────
+        $this->call(HeroSlideSeeder::class);
     }
 }
+

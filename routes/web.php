@@ -6,11 +6,14 @@ use App\Http\Controllers\CertificateVerificationController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ClassroomController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\LegalController;
 use App\Http\Controllers\StudentCertificateController;
 use App\Http\Controllers\TeacherDashboardController;
 use App\Http\Controllers\WebhookController;
 use App\Models\Course;
+use App\Models\HeroSlide;
 use Illuminate\Support\Facades\Route;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -20,13 +23,15 @@ use Illuminate\Support\Facades\Route;
 
 // Homepage (catalog landing)
 Route::get('/', function () {
+    $slides = HeroSlide::active()->get();
+
     $courses = Course::with(['teacher', 'sessions'])
         ->whereIn('status', ['published', 'in_progress'])
         ->latest('starts_at')
         ->take(6)
         ->get();
 
-    return view('welcome', compact('courses'));
+    return view('welcome', compact('courses', 'slides'));
 });
 
 // Course catalog & detail
@@ -43,6 +48,11 @@ Route::post('/verificar', function (\Illuminate\Http\Request $request) {
     return redirect()->route('certificates.verify', ['code' => strtoupper($code)]);
 })->name('certificates.verify.post');
 Route::get('/verificar/{code}/pdf', [CertificateVerificationController::class, 'downloadPublicPdf'])->name('certificate.public.pdf');
+
+// Legal & compliance pages
+Route::get('/politica-privacidad', [LegalController::class, 'privacy'])->name('legal.privacy');
+Route::get('/terminos-condiciones', [LegalController::class, 'terms'])->name('legal.terms');
+Route::get('/politica-cookies', [LegalController::class, 'cookies'])->name('legal.cookies');
 
 /*
 |--------------------------------------------------------------------------
