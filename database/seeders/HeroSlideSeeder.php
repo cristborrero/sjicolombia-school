@@ -21,13 +21,13 @@ class HeroSlideSeeder extends Seeder
             ['sort_order' => 0],
             [
                 'eyebrow'           => 'Inscripciones Abiertas',
-                'title'             => 'Formación Jurídica para la',
+                'title'             => 'Formación Jurídica en Propiedad Horizontal para la',
                 'title_highlight'   => 'Práctica Real',
-                'paragraph'         => 'Cursos especializados en derecho inmobiliario y propiedad horizontal. Clases en vivo, material descargable y certificados digitales verificables.',
+                'paragraph'         => 'Domina el régimen de propiedad horizontal y el derecho inmobiliario colombiano con clases en vivo, casos reales de asambleas y copropiedades, y un certificado digital verificable que respalda tu ejercicio profesional.',
                 'image_path'        => 'hero/01-banner-sji-escuela.webp', // will use fallback if not found in storage
-                'image_alt'         => 'SJI Escuela Jurídica — Banner principal',
+                'image_alt'         => 'Estudiante y abogada analizando casos de propiedad horizontal — SJI Escuela Jurídica',
                 'display_seconds'   => 6,
-                'btn1_label'        => 'Ver Cursos Disponibles',
+                'btn1_label'        => 'Ver Programas Disponibles',
                 'btn1_url'          => '/cursos',
                 'btn1_style'        => 'gold',
                 'btn2_label'        => 'Verificar Certificado',

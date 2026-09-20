@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Formación Jurídica de Alto Nivel')
-@section('meta_description', 'Formación continua en derecho inmobiliario y propiedad horizontal con certificación digital verificable. Cursos en vivo desde Santa Marta, Colombia.')
+@section('title', 'Cursos de Derecho Inmobiliario y Propiedad Horizontal en Colombia | SJI Escuela Jurídica')
+@section('meta_description', 'Formación jurídica especializada en propiedad horizontal y derecho inmobiliario. Clases en vivo, casos reales y certificado digital verificable. Inscripciones abiertas.')
 
 @section('content')
 
@@ -17,13 +17,13 @@
         if ($heroSlides->isEmpty()) {
             $heroSlides = collect([(object)[
                 'eyebrow'           => 'Inscripciones Abiertas',
-                'title'             => 'Formación Jurídica para la',
+                'title'             => 'Formación Jurídica en Propiedad Horizontal para la',
                 'title_highlight'   => 'Práctica Real',
-                'paragraph'         => 'Cursos especializados en derecho inmobiliario y propiedad horizontal. Clases en vivo, material descargable y certificados digitales verificables.',
+                'paragraph'         => 'Domina el régimen de propiedad horizontal y el derecho inmobiliario colombiano con clases en vivo, casos reales de asambleas y copropiedades, y un certificado digital verificable que respalda tu ejercicio profesional.',
                 'image_url'         => asset('images/01-banner-sji-escuela.webp'),
-                'image_alt'         => 'SJI Escuela Jurídica — Banner principal',
+                'image_alt'         => 'Estudiante y abogada analizando casos de propiedad horizontal — SJI Escuela Jurídica',
                 'display_seconds'   => 6,
-                'btn1_label'        => 'Ver Cursos Disponibles',
+                'btn1_label'        => 'Ver Programas Disponibles',
                 'btn1_url'          => url('/cursos'),
                 'btn1_style'        => 'gold',
                 'btn2_label'        => 'Verificar Certificado',
@@ -265,7 +265,7 @@
                     </div>
                     <div>
                         <h3 class="text-ink font-bold text-sm mb-1">Normativa Vigente</h3>
-                        <p class="text-gray-500 text-[13px] leading-relaxed">Actualizado con la jurisprudencia más reciente y el régimen legal colombiano.</p>
+                        <p class="text-gray-500 text-[13px] leading-relaxed">Actualizado con la jurisprudencia más reciente y el régimen legal colombiano (Ley 675 de 2001).</p>
                     </div>
                 </div>
                 {{-- Metric 3 --}}
@@ -304,7 +304,7 @@
                     <span class="text-gold text-[11px] font-bold tracking-[0.2em] uppercase">Programas Académicos</span>
                 </div>
                 <h2 class="font-display text-3xl lg:text-[42px] text-ink leading-tight tracking-tight">
-                    Cursos Disponibles
+                    Cursos de Propiedad Horizontal y Derecho Inmobiliario Disponibles
                 </h2>
             </div>
 
@@ -365,6 +365,7 @@
                                 <div>
                                     <span class="text-xl font-bold text-ink">${{ number_format($course->price_cop, 0, ',', '.') }}</span>
                                     <span class="text-[11px] text-gray-400 ml-1 font-medium">COP</span>
+                                    <span class="block text-[11px] text-gold-600 font-medium mt-0.5">· Incluye certificado digital verificable</span>
                                 </div>
                                 <span class="text-[12px] font-bold text-gold uppercase tracking-wider group-hover:text-gold-600 transition-colors flex items-center gap-1">
                                     Ver programa
@@ -385,7 +386,7 @@
             {{-- View all CTA --}}
             @if ($courses->count() >= 6)
                 <div class="text-center mt-12">
-                    <a href="{{ url('/cursos') }}" class="btn-outline">Ver Todos los Cursos</a>
+                    <a href="{{ url('/cursos') }}" class="btn-outline">Ver Todos los Programas</a>
                 </div>
             @endif
         </div>
@@ -416,7 +417,7 @@
                             <div>
                                 <span class="inline-block text-gold text-[10px] font-bold tracking-[0.2em] uppercase border border-gold/20 rounded-full px-3 py-1 mb-6">Metodología</span>
                                 <h3 class="font-display text-2xl lg:text-[28px] text-white leading-snug mb-4">Enfoque en Casos Reales</h3>
-                                <p class="text-gray-400 text-[15px] leading-relaxed max-w-lg">Análisis de asambleas reales, conflictos de copropietarios y contratos de arrendamiento complejos. Aprendes resolviendo los mismos escenarios que enfrentarás en la práctica.</p>
+                                <p class="text-gray-400 text-[15px] leading-relaxed max-w-lg">Analiza asambleas reales, conflictos entre copropietarios y contratos de arrendamiento complejos. Sales preparado para resolver el mismo lunes lo que aprendiste el fin de semana.</p>
                             </div>
                             <div class="flex items-center gap-3 mt-8 pt-6 border-t border-white/10">
                                 <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V9a2 2 0 012-2h2a2 2 0 012 2v9a2 2 0 01-2 2h-2z"/></svg>
@@ -433,7 +434,7 @@
                             <div>
                                 <span class="inline-block text-gold text-[10px] font-bold tracking-[0.2em] uppercase border border-gold/20 rounded-full px-3 py-1 mb-6">Recursos</span>
                                 <h3 class="font-display text-2xl text-ink leading-snug mb-4">Documentos y Minutas Descargables</h3>
-                                <p class="text-gray-500 text-[15px] leading-relaxed">Plantillas editables de actas, reglamentos y demandas listas para uso profesional inmediato.</p>
+                                <p class="text-gray-500 text-[15px] leading-relaxed">Plantillas editables de actas, reglamentos y demandas listas para uso profesional inmediato en tu despacho o copropiedad.</p>
                             </div>
                             <div class="flex items-center gap-3 mt-8 pt-6 border-t border-gray-300/50">
                                 <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
@@ -467,7 +468,7 @@
                             <div>
                                 <span class="inline-block text-gold text-[10px] font-bold tracking-[0.2em] uppercase border border-gold/20 rounded-full px-3 py-1 mb-6">Certificación</span>
                                 <h3 class="font-display text-2xl lg:text-[28px] text-white leading-snug mb-4">Validación Institucional Inmediata</h3>
-                                <p class="text-gray-400 text-[15px] leading-relaxed max-w-lg">Diploma digital oficial con código QR y validación pública instantánea. Cualquier tercero puede verificar la autenticidad de su certificado en línea.</p>
+                                <p class="text-gray-400 text-[15px] leading-relaxed max-w-lg">Diploma digital oficial con código QR y validación pública instantánea — ideal para hojas de vida, licitaciones y procesos de acreditación profesional.</p>
                             </div>
                             <div class="flex items-center gap-3 mt-8 pt-6 border-t border-white/10">
                                 <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
@@ -502,12 +503,12 @@
                             Capacite a su Consejo de Administración o Equipo Legal
                         </h2>
                         <p class="text-gray-400 text-[15px] leading-relaxed mb-8 max-w-lg">
-                            Diseñamos programas a la medida para conjuntos residenciales, inmobiliarias, firmas de abogados y constructoras en toda Colombia.
+                            Capacitamos consejos de administración, equipos legales y firmas inmobiliarias en toda Colombia, con programas a la medida que reducen conflictos de copropiedad y fortalecen la toma de decisiones.
                         </p>
                         <ul class="space-y-3 mb-10">
                             <li class="flex items-center gap-3 text-gray-300 text-sm">
                                 <span class="w-1.5 h-1.5 bg-gold rounded-full shrink-0"></span>
-                                Programas personalizados según la necesidad de su organización
+                                Diagnóstico previo de su organización para diseñar el programa exacto que necesita
                             </li>
                             <li class="flex items-center gap-3 text-gray-300 text-sm">
                                 <span class="w-1.5 h-1.5 bg-gold rounded-full shrink-0"></span>
@@ -515,13 +516,16 @@
                             </li>
                             <li class="flex items-center gap-3 text-gray-300 text-sm">
                                 <span class="w-1.5 h-1.5 bg-gold rounded-full shrink-0"></span>
-                                Horarios flexibles adaptados a la operación de su empresa
+                                Sesiones fuera de horario laboral para no afectar su operación
                             </li>
                         </ul>
                         <a href="https://wa.me/573001234567?text=Hola%2C%20quisiera%20información%20sobre%20capacitación%20corporativa%20para%20mi%20empresa" target="_blank" class="btn-gold inline-flex items-center gap-2">
                             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
                             Solicitar Propuesta Institucional
                         </a>
+                        <p class="text-xs text-gray-400 mt-4">
+                            Todos nuestros programas empresariales son <span class="text-gold font-medium">100% a la medida</span>.
+                        </p>
                     </div>
 
                     {{-- Right: Visual summary --}}
@@ -529,15 +533,15 @@
                         <div class="grid grid-cols-2 gap-4 w-full max-w-xs">
                             <div class="bg-white/[0.06] border border-white/10 rounded-card p-5 text-center">
                                 <span class="block font-display text-3xl text-gold mb-1">+50</span>
-                                <span class="text-gray-500 text-[11px] font-semibold uppercase tracking-wider">Organizaciones</span>
+                                <span class="text-gray-400 text-[11px] font-semibold uppercase tracking-wider">Organizaciones</span>
                             </div>
                             <div class="bg-white/[0.06] border border-white/10 rounded-card p-5 text-center">
                                 <span class="block font-display text-3xl text-gold mb-1">98%</span>
-                                <span class="text-gray-500 text-[11px] font-semibold uppercase tracking-wider">Satisfacción</span>
+                                <span class="text-gray-400 text-[11px] font-semibold uppercase tracking-wider">Satisfacción</span>
                             </div>
-                            <div class="col-span-2 bg-white/[0.06] border border-white/10 rounded-card p-5 text-center">
-                                <span class="block font-display text-3xl text-gold mb-1">100%</span>
-                                <span class="text-gray-500 text-[11px] font-semibold uppercase tracking-wider">Programas a la Medida</span>
+                            <div class="col-span-2 bg-white/[0.04] border border-gold/20 rounded-card p-5 text-center">
+                                <span class="block text-gold text-xs font-bold uppercase tracking-widest mb-1">Metodología Aplicada</span>
+                                <span class="text-gray-300 text-[13px] leading-snug block">Casos prácticos de asambleas y normativa Ley 675</span>
                             </div>
                         </div>
                     </div>
@@ -578,52 +582,52 @@
                         {{-- FAQ 1 --}}
                         <div class="border border-gray-200/80 rounded-card overflow-hidden transition-colors" :class="active === 1 ? 'border-gold/40 bg-ivory/50' : 'bg-white'">
                             <button @click="active = active === 1 ? null : 1" class="w-full flex items-center justify-between p-6 text-left group">
-                                <span class="font-semibold text-ink text-[15px] pr-4">¿Qué sucede si no puedo asistir a una clase en vivo?</span>
+                                <span class="font-semibold text-ink text-[15px] pr-4">¿Qué validez legal tiene el certificado emitido en Colombia?</span>
                                 <span class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center shrink-0 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" :class="active === 1 ? 'bg-gold border-gold rotate-180' : 'group-hover:border-gold/50'">
                                     <svg class="w-4 h-4 transition-colors" :class="active === 1 ? 'text-white' : 'text-gray-400'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                 </span>
                             </button>
                             <div x-show="active === 1" x-collapse x-cloak class="px-6 pb-6">
-                                <p class="text-gray-500 text-[14px] leading-relaxed">El material de soporte, las diapositivas y las guías del docente quedan alojados en su Aula Virtual de por vida. Podrá revisar todo el contenido de cada sesión en cualquier momento.</p>
+                                <p class="text-gray-500 text-[14px] leading-relaxed">Se expide como certificación oficial de formación continua bajo la normativa colombiana, con código único QR y validación pública en línea para que consejos, juzgados y clientes verifiquen su autenticidad al instante.</p>
                             </div>
                         </div>
 
                         {{-- FAQ 2 --}}
                         <div class="border border-gray-200/80 rounded-card overflow-hidden transition-colors" :class="active === 2 ? 'border-gold/40 bg-ivory/50' : 'bg-white'">
                             <button @click="active = active === 2 ? null : 2" class="w-full flex items-center justify-between p-6 text-left group">
-                                <span class="font-semibold text-ink text-[15px] pr-4">¿Qué validez legal tiene el certificado emitido?</span>
+                                <span class="font-semibold text-ink text-[15px] pr-4">¿Los cursos de propiedad horizontal tienen validez para acreditación ante consejos de administración?</span>
                                 <span class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center shrink-0 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" :class="active === 2 ? 'bg-gold border-gold rotate-180' : 'group-hover:border-gold/50'">
                                     <svg class="w-4 h-4 transition-colors" :class="active === 2 ? 'text-white' : 'text-gray-400'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                 </span>
                             </button>
                             <div x-show="active === 2" x-collapse x-cloak class="px-6 pb-6">
-                                <p class="text-gray-500 text-[14px] leading-relaxed">Se expide como certificación oficial de educación continua bajo los términos de la Ley colombiana, con código único QR y validación pública en línea. Cualquier tercero puede verificar su autenticidad en nuestra plataforma.</p>
+                                <p class="text-gray-500 text-[14px] leading-relaxed">Sí. Nuestros certificados respaldan su idoneidad técnica y jurídica ante consejos de administración, asambleas de copropietarios y aseguradoras, demostrando conocimiento actualizado en la Ley 675 de 2001 y jurisprudencia vigente.</p>
                             </div>
                         </div>
 
                         {{-- FAQ 3 --}}
                         <div class="border border-gray-200/80 rounded-card overflow-hidden transition-colors" :class="active === 3 ? 'border-gold/40 bg-ivory/50' : 'bg-white'">
                             <button @click="active = active === 3 ? null : 3" class="w-full flex items-center justify-between p-6 text-left group">
-                                <span class="font-semibold text-ink text-[15px] pr-4">¿Qué métodos de pago reciben en Colombia?</span>
+                                <span class="font-semibold text-ink text-[15px] pr-4">¿Puedo tomar el curso si no soy abogado, sino administrador de propiedad horizontal?</span>
                                 <span class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center shrink-0 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" :class="active === 3 ? 'bg-gold border-gold rotate-180' : 'group-hover:border-gold/50'">
                                     <svg class="w-4 h-4 transition-colors" :class="active === 3 ? 'text-white' : 'text-gray-400'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                 </span>
                             </button>
                             <div x-show="active === 3" x-collapse x-cloak class="px-6 pb-6">
-                                <p class="text-gray-500 text-[14px] leading-relaxed">Pagos seguros mediante Bold con PSE, tarjetas de crédito/débito, Nequi y Botón Bancolombia sin cargos adicionales. El proceso de pago es 100% en línea y seguro.</p>
+                                <p class="text-gray-500 text-[14px] leading-relaxed">Totalmente. El contenido está estructurado para que administradores, consejeros, contadores y miembros de comités de convivencia adquieran criterio jurídico aplicable a situaciones reales de asamblea y cartera, sin tecnicismos innecesarios.</p>
                             </div>
                         </div>
 
                         {{-- FAQ 4 --}}
                         <div class="border border-gray-200/80 rounded-card overflow-hidden transition-colors" :class="active === 4 ? 'border-gold/40 bg-ivory/50' : 'bg-white'">
                             <button @click="active = active === 4 ? null : 4" class="w-full flex items-center justify-between p-6 text-left group">
-                                <span class="font-semibold text-ink text-[15px] pr-4">¿Los cursos son solo para abogados?</span>
+                                <span class="font-semibold text-ink text-[15px] pr-4">¿Qué sucede si no puedo asistir a una clase en vivo?</span>
                                 <span class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center shrink-0 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" :class="active === 4 ? 'bg-gold border-gold rotate-180' : 'group-hover:border-gold/50'">
                                     <svg class="w-4 h-4 transition-colors" :class="active === 4 ? 'text-white' : 'text-gray-400'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                 </span>
                             </button>
                             <div x-show="active === 4" x-collapse x-cloak class="px-6 pb-6">
-                                <p class="text-gray-500 text-[14px] leading-relaxed">No. Nuestros programas están estructurados para que administradores de propiedad horizontal, contadores, miembros de consejo y copropietarios adquieran criterio jurídico aplicable sin tecnicismos innecesarios.</p>
+                                <p class="text-gray-500 text-[14px] leading-relaxed">El material de soporte, las grabaciones completas, diapositivas y guías del docente quedan alojados en su Aula Virtual con acceso de por vida. Podrá repasar cada sesión a su propio ritmo.</p>
                             </div>
                         </div>
 
@@ -636,7 +640,33 @@
                                 </span>
                             </button>
                             <div x-show="active === 5" x-collapse x-cloak class="px-6 pb-6">
-                                <p class="text-gray-500 text-[14px] leading-relaxed">El acceso se habilita inmediatamente. Recibirá un correo con sus credenciales y podrá ingresar a «Mis Cursos» en cualquier momento desde su navegador.</p>
+                                <p class="text-gray-500 text-[14px] leading-relaxed">El acceso se habilita de inmediato. Recibirá un correo con sus credenciales y podrá ingresar a «Mis Cursos» en cualquier momento desde su computador o dispositivo móvil.</p>
+                            </div>
+                        </div>
+
+                        {{-- FAQ 6 --}}
+                        <div class="border border-gray-200/80 rounded-card overflow-hidden transition-colors" :class="active === 6 ? 'border-gold/40 bg-ivory/50' : 'bg-white'">
+                            <button @click="active = active === 6 ? null : 6" class="w-full flex items-center justify-between p-6 text-left group">
+                                <span class="font-semibold text-ink text-[15px] pr-4">¿Qué métodos de pago reciben en Colombia?</span>
+                                <span class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center shrink-0 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" :class="active === 6 ? 'bg-gold border-gold rotate-180' : 'group-hover:border-gold/50'">
+                                    <svg class="w-4 h-4 transition-colors" :class="active === 6 ? 'text-white' : 'text-gray-400'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                </span>
+                            </button>
+                            <div x-show="active === 6" x-collapse x-cloak class="px-6 pb-6">
+                                <p class="text-gray-500 text-[14px] leading-relaxed">Pagos 100% seguros mediante Bold con PSE, tarjetas de crédito y débito, Nequi, Daviplata y Botón Bancolombia sin comisiones adicionales.</p>
+                            </div>
+                        </div>
+
+                        {{-- FAQ 7 --}}
+                        <div class="border border-gray-200/80 rounded-card overflow-hidden transition-colors" :class="active === 7 ? 'border-gold/40 bg-ivory/50' : 'bg-white'">
+                            <button @click="active = active === 7 ? null : 7" class="w-full flex items-center justify-between p-6 text-left group">
+                                <span class="font-semibold text-ink text-[15px] pr-4">¿Emiten factura electrónica para copropiedades o empresas?</span>
+                                <span class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center shrink-0 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" :class="active === 7 ? 'bg-gold border-gold rotate-180' : 'group-hover:border-gold/50'">
+                                    <svg class="w-4 h-4 transition-colors" :class="active === 7 ? 'text-white' : 'text-gray-400'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                </span>
+                            </button>
+                            <div x-show="active === 7" x-collapse x-cloak class="px-6 pb-6">
+                                <p class="text-gray-500 text-[14px] leading-relaxed">Sí. Emitimos factura electrónica válida ante la DIAN para la contabilidad de su copropiedad o empresa, y estructuramos cotizaciones institucionales para aprobación en asamblea o junta.</p>
                             </div>
                         </div>
                     </div>
@@ -647,7 +677,7 @@
 
     {{-- ═══════════════════════════════════════════════
          CTA — Asesoría Académica Personalizada
-    ═══════════════════════════════════════════════ --}}
+     ═══════════════════════════════════════════════ --}}
     <section class="bg-ivory py-24 sji-reveal">
         <div class="max-w-editorial mx-auto px-6 lg:px-8">
             <div class="bg-navy rounded-card p-12 lg:p-20 relative overflow-hidden">
@@ -659,10 +689,10 @@
                 <div class="max-w-2xl mx-auto text-center relative z-10">
                     <span class="text-gold text-[11px] font-bold tracking-[0.2em] uppercase mb-6 block">Asesoría Académica</span>
                     <h2 class="font-display text-3xl lg:text-4xl text-white leading-tight mb-6">
-                        ¿Tiene dudas sobre qué programa<br class="hidden sm:block"> se adapta a sus necesidades?
+                        ¿No está seguro qué programa se adapta<br class="hidden sm:block"> a su copropiedad o despacho?
                     </h2>
                     <p class="text-gray-400 leading-relaxed mb-10 text-[15px]">
-                        Nuestros asesores jurídicos y académicos le orientan sin costo en la elección de su plan de formación.
+                        Nuestros asesores jurídicos y académicos le orientan sin costo en la elección del plan de formación más adecuado para su equipo.
                     </p>
                     <a href="https://wa.me/573001234567?text=Hola%2C%20quisiera%20asesoría%20para%20elegir%20el%20programa%20adecuado" target="_blank" class="inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#1fb855] text-white font-semibold text-sm px-8 py-3.5 rounded-subtle transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:translate-y-[-1px] hover:shadow-lg hover:shadow-[#25D366]/20">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
@@ -672,6 +702,115 @@
             </div>
         </div>
     </section>
+
+    {{-- Schema.org JSON-LD Structured Data for SEO --}}
+    @php
+        $faqItems = [
+            [
+                'question' => '¿Qué validez legal tiene el certificado emitido en Colombia?',
+                'answer'   => 'Se expide como certificación oficial de formación continua bajo la normativa colombiana, con código único QR y validación pública en línea para que consejos, juzgados y clientes verifiquen su autenticidad al instante.'
+            ],
+            [
+                'question' => '¿Los cursos de propiedad horizontal tienen validez para acreditación ante consejos de administración?',
+                'answer'   => 'Sí. Nuestros certificados respaldan su idoneidad técnica y jurídica ante consejos de administración, asambleas de copropietarios y aseguradoras, demostrando conocimiento actualizado en la Ley 675 de 2001 y jurisprudencia vigente.'
+            ],
+            [
+                'question' => '¿Puedo tomar el curso si no soy abogado, sino administrador de propiedad horizontal?',
+                'answer'   => 'Totalmente. El contenido está estructurado para que administradores, consejeros, contadores y miembros de comités de convivencia adquieran criterio jurídico aplicable a situaciones reales de asamblea y cartera, sin tecnicismos innecesarios.'
+            ],
+            [
+                'question' => '¿Qué sucede si no puedo asistir a una clase en vivo?',
+                'answer'   => 'El material de soporte, las grabaciones completas, diapositivas y guías del docente quedan alojados en su Aula Virtual con acceso de por vida. Podrá repasar cada sesión a su propio ritmo.'
+            ],
+            [
+                'question' => '¿Cómo accedo al aula una vez realizado el pago?',
+                'answer'   => 'El acceso se habilita de inmediato. Recibirá un correo con sus credenciales y podrá ingresar a «Mis Cursos» en cualquier momento desde su computador o dispositivo móvil.'
+            ],
+            [
+                'question' => '¿Qué métodos de pago reciben en Colombia?',
+                'answer'   => 'Pagos 100% seguros mediante Bold con PSE, tarjetas de crédito y débito, Nequi, Daviplata y Botón Bancolombia sin comisiones adicionales.'
+            ],
+            [
+                'question' => '¿Emiten factura electrónica para copropiedades o empresas?',
+                'answer'   => 'Sí. Emitimos factura electrónica válida ante la DIAN para la contabilidad de su copropiedad o empresa, y estructuramos cotizaciones institucionales para aprobación en asamblea o junta.'
+            ],
+        ];
+
+        $schemaGraph = [
+            [
+                '@type' => ['EducationalOrganization', 'LocalBusiness'],
+                '@id' => url('/') . '#organization',
+                'name' => 'SJI Escuela Jurídica — Soluciones Jurídicas Inmobiliarias',
+                'url' => url('/'),
+                'logo' => asset('favicon.svg'),
+                'description' => 'Escuela jurídica colombiana especializada en cursos de derecho inmobiliario y propiedad horizontal bajo la Ley 675 de 2001.',
+                'address' => [
+                    '@type' => 'PostalAddress',
+                    'addressLocality' => 'Santa Marta',
+                    'addressRegion' => 'Magdalena',
+                    'addressCountry' => 'CO',
+                ],
+                'areaServed' => 'CO',
+                'priceRange' => '$$',
+            ],
+            [
+                '@type' => 'FAQPage',
+                '@id' => url('/') . '#faq',
+                'mainEntity' => array_map(function($faq) {
+                    return [
+                        '@type' => 'Question',
+                        'name' => $faq['question'],
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text' => $faq['answer'],
+                        ],
+                    ];
+                }, $faqItems),
+            ],
+        ];
+
+        if (isset($courses) && $courses->count() > 0) {
+            foreach ($courses as $c) {
+                $schemaGraph[] = [
+                    '@type' => 'Course',
+                    '@id' => route('courses.show', $c->slug),
+                    'name' => $c->title,
+                    'description' => $c->short_description ?? $c->title,
+                    'url' => route('courses.show', $c->slug),
+                    'provider' => [
+                        '@type' => 'EducationalOrganization',
+                        'name' => 'SJI Escuela Jurídica',
+                        'sameAs' => url('/'),
+                    ],
+                    'offers' => [
+                        '@type' => 'Offer',
+                        'price' => (string) $c->price_cop,
+                        'priceCurrency' => 'COP',
+                        'category' => 'Paid',
+                    ],
+                    'hasCourseInstance' => [
+                        '@type' => 'CourseInstance',
+                        'courseMode' => 'online',
+                        'instructor' => [
+                            '@type' => 'Person',
+                            'name' => $c->teacher->name ?? 'Docente SJI Escuela Jurídica',
+                        ],
+                    ],
+                ];
+            }
+        }
+    @endphp
+    @php
+        $schemaContextKey = '@' . 'context';
+        $schemaGraphKey   = '@' . 'graph';
+        $jsonLd = [
+            $schemaContextKey => 'https://schema.org',
+            $schemaGraphKey   => $schemaGraph,
+        ];
+    @endphp
+    <script type="application/ld+json">
+    {!! json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
+    </script>
 
 @endsection
 
