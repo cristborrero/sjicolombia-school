@@ -90,6 +90,23 @@ graph TD
 - Código QR interactivo embebido que redirige a `https://cursos.sjicolombia.com/verificar/[CODIGO]`.
 - Módulo público de consulta para validación por parte de terceros y juntas de copropietarios.
 
+### 5. Hero Slider Dinámico & Optimización de Banners
+- Administración completa de diapositivas y banners desde Filament (`HeroSlideResource`).
+- Control global de ajustes (autoplay e intervalo de rotación) en `ManageHeroSettings`.
+- Conversión y compresión automática de imágenes a formato WebP (`Intervention Image`).
+- Componente reactivo con gestos táctiles (*swipe*) en Alpine.js.
+
+### 6. Cumplimiento Legal Institucional & Normativa Colombiana
+- Páginas dedicadas con navegación estructurada:
+  - `/terminos`: Términos y condiciones del servicio educativo y plataforma.
+  - `/privacidad`: Política de Tratamiento de Datos Personales (Habeas Data conforme a la Ley 1581 de 2012).
+  - `/cookies`: Política informativa sobre cookies y almacenamiento local.
+
+### 7. Estrategia SEO & Control de Acceso por Roles (RBAC)
+- Metadatos enriquecidos Open Graph, Twitter Cards y Canonical URLs por página y curso.
+- Schema Markup estructurado JSON-LD (`EducationalOrganization`, `Course`, `WebSite`).
+- Separación estricta y protección por roles: `/admin` restringido a roles administrativos y docentes; alumnos redirigidos automáticamente a `/mis-cursos`.
+
 ---
 
 ## 🗄️ Modelo Relacional de Datos
@@ -230,10 +247,13 @@ WOMPI_INTEGRITY_SECRET=integrity_secret_xxxxxx
 ## 📅 Hoja de Ruta de Ingeniería
 
 - [x] **Fase 0 — Análisis & Especificación:** PRD v1.1 y arquitectura de sistemas aprobada.
-- [ ] **Sprint 1 — Cimientos:** Aprovisionamiento de VPS, configuración de Laravel 11, Filament v3 y esquema relacional.
-- [ ] **Sprint 2 — E-Commerce & Checkout:** Catálogo optimizado, registro localizado y webhook de Wompi.
-- [ ] **Sprint 3 — Experiencia Docente & Alumno:** Aula virtual, control de asistencia y entrega de contenidos.
-- [ ] **Sprint 4 — Certificación & Go-Live:** Generador de diplomas PDF con QR, auditoría de seguridad y despliegue.
+- [x] **Sprint 1 — Cimientos:** Aprovisionamiento de VPS, configuración de Laravel 11, Filament v3 y esquema relacional.
+- [x] **Sprint 2 — E-Commerce & Checkout:** Catálogo optimizado, registro localizado y webhook de Bold/Wompi.
+- [x] **Sprint 3 — Experiencia Docente & Alumno:** Aula virtual, control de asistencia y entrega de contenidos.
+- [x] **Sprint 4 — Certificación Digital:** Generador de diplomas PDF con código QR y verificación pública en tiempo real.
+- [x] **Sprint 5 — Conversión, Identidad & Legal:** Hero slider dinámico con WebP, configuración global y páginas legales (Habeas Data Ley 1581).
+- [x] **Sprint 6 — SEO & Control de Acceso:** Schema.org estructurado, Open Graph, Twitter Cards y separación estricta de paneles por roles (RBAC).
+- [ ] **Despliegue a Producción:** Aprovisionamiento final en VPS, SSL, llaves Live de pasarela y demonio Supervisor de colas.
 
 ---
 

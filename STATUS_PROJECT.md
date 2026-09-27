@@ -81,7 +81,33 @@ graph TD
 - **Integración con Alumnos:**
   - Botón de descarga en el aula virtual y en la tarjeta del curso en "Mis Cursos" con generación en tiempo real (*on-the-fly*) si el archivo en disco no estuviera precompilado.
 - **Cobertura de Pruebas Automatizadas:**
-  - Suite de 12 pruebas unitarias y de integración en `tests/Feature/CertificateTest.php` (100% aprobadas).
+  - Cobertura de Pruebas Automatizadas: Suite de 12 pruebas unitarias y de integración en `tests/Feature/CertificateTest.php` (100% aprobadas).
+
+### ✅ Sprint 5: Slider Hero Dinámico, Configuración Global y Páginas Legales
+- **Hero Slider Administrable (`HeroSlideResource` & `ManageHeroSettings`):**
+  - Módulo completo en Filament para creación, ordenamiento, programación de fechas y activación de banners principales.
+  - Página de ajustes globales en Filament para control de reproducción automática (*autoplay*) e intervalo de transición (milisegundos).
+  - Componente Blade interactivo con Alpine.js que soporta gestos táctiles (*swipe*), navegación por indicadores (*dots*), botones de avance y pausa al hacer hover.
+  - Procesamiento y optimización automática de imágenes subidas a formato WebP (`Intervention Image` con driver `gd`).
+- **Páginas Legales Institucionales y Cumplimiento Normativo Colombiano:**
+  - Controladores y vistas dedicadas con navegación rápida y diseño institucional:
+    - `/terminos`: Términos y condiciones del servicio educativo y plataforma LMS.
+    - `/privacidad`: Política de Tratamiento de Datos Personales (Habeas Data conforme a la Ley Estatutaria 1581 de 2012 y Decreto 1377 de 2013).
+    - `/cookies`: Política de uso de cookies y almacenamiento local.
+  - Suite de pruebas de disponibilidad y contenido legal en `tests/Feature/LegalPagesTest.php`.
+
+### ✅ Sprint 6: SEO Técnico, Schema.org Estructurado y Control de Acceso (RBAC)
+- **Estrategia Integral de SEO y Visibilidad:**
+  - Metadatos enriquecidos en `layouts/app.blade.php`: Canonical URLs, Open Graph (Facebook/LinkedIn) y Twitter Cards dinámicos por curso y página.
+  - Schema Markup estructurado JSON-LD con vocabularios reconocidos por Google:
+    - `EducationalOrganization`: Perfil formal de SJI Colombia, contacto y sede en Santa Marta.
+    - `Course`: Ficha semántica con precios, modalidad, descripción y entidad proveedora.
+    - `WebSite`: Definición del sitio y potencial de búsqueda.
+  - Documento estratégico `docs/Propuesta-SEO.md` con arquitectura de palabras clave para derecho inmobiliario y propiedad horizontal.
+- **Control de Acceso y Redirección Inteligente por Roles (RBAC):**
+  - Implementación del contrato `FilamentUser` en el modelo `User` con control estricto en `canAccessPanel(Panel $panel)`: solo `admin` y `teacher` pueden autenticarse en `/admin`.
+  - Redirección automática post-login: estudiantes son guiados de forma inmediata a `/mis-cursos`, mientras que administradores y docentes van al panel Filament.
+  - Aislamiento y protección de rutas con pruebas automatizadas en `tests/Feature/AccessControlTest.php`.
 
 ---
 
@@ -132,9 +158,12 @@ A continuación se listan mejoras estratégicas de alto impacto que aumentarán 
 ## 5. Resumen de Rutas y Endpoints Principales
 
 ### Rutas Públicas
-- `/`: Portada institucional y cursos destacados.
+- `/`: Portada institucional y cursos destacados (con Hero Slider dinámico).
 - `/cursos`: Catálogo completo de programas.
 - `/cursos/{slug}`: Ficha detallada de curso y temario.
+- `/terminos`: Términos y condiciones de uso del servicio.
+- `/privacidad`: Política de privacidad y tratamiento de datos personales (Habeas Data Ley 1581).
+- `/cookies`: Política institucional de cookies.
 - `/verificar`: Buscador institucional de certificados.
 - `/verificar/{codigo}`: Página de autenticidad del certificado y descarga de copia pública en PDF.
 - `/verificar/{codigo}/pdf`: Descarga directa del PDF certificado.
