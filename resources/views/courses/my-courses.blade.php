@@ -19,8 +19,61 @@
     <section class="bg-ivory py-16">
         <div class="max-w-editorial mx-auto px-6 lg:px-8">
             @php
-                $enrollments = auth()->user()->enrollments()->with(['course.sessions', 'certificate'])->whereIn('status', ['active', 'completed'])->get();
+                $user = auth()->user();
+                $enrollments = $user->enrollments()->with(['course.sessions', 'certificate'])->whereIn('status', ['active', 'completed'])->get();
+                $taughtCourses = ($user->isTeacher() || $user->isAdmin())
+                    ? $user->taughtCourses()->with('sessions')->get()
+                    : collect();
             @endphp
+
+            {{-- Teacher Courses Section (if user is teacher/admin of courses) --}}
+            @if ($taughtCourses->count())
+                <div class="mb-14">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="gold-line"></div>
+                        <h2 class="font-display text-2xl text-ink">Cursos Asignados como Docente</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        @foreach ($taughtCourses as $tCourse)
+                            <div class="card-editorial overflow-hidden">
+                                <div class="h-36 bg-navy flex items-center justify-center relative">
+                                    @if ($tCourse->cover_image_path)
+                                        <img src="{{ Storage::url($tCourse->cover_image_path) }}" alt="{{ $tCourse->title }}" class="w-full h-full object-cover opacity-60">
+                                    @else
+                                        <svg class="w-10 h-10 text-white/10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                                    @endif
+                                    <div class="absolute top-4 left-4">
+                                        <span class="inline-flex items-center gap-1.5 bg-gold text-white text-[11px] font-bold px-3 py-1 rounded-subtle uppercase tracking-wider">
+                                            Docente
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="p-6">
+                                    <h3 class="font-display text-lg text-ink leading-snug mb-4">{{ $tCourse->title }}</h3>
+                                    <div class="flex items-center gap-4 flex-wrap">
+                                        <a href="{{ route('classroom.show', $tCourse->slug) }}" class="text-[12px] font-bold text-gold uppercase tracking-wider hover:text-gold-600 transition-colors flex items-center gap-1">
+                                            Entrar al Aula
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                                        </a>
+                                        <a href="{{ route('teacher.roster', $tCourse->slug) }}" class="text-[12px] font-bold text-navy hover:text-navy/70 uppercase tracking-wider transition-colors flex items-center gap-1">
+                                            <svg class="w-3.5 h-3.5 text-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                                            Asistencia
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            {{-- Student Enrollments Section --}}
+            @if ($taughtCourses->count() && $enrollments->count())
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="gold-line"></div>
+                    <h2 class="font-display text-2xl text-ink">Cursos en los que estoy Inscrito</h2>
+                </div>
+            @endif
 
             @if ($enrollments->count())
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -97,7 +150,7 @@
                         </div>
                     @endforeach
                 </div>
-            @else
+            @elseif (! $taughtCourses->count())
                 <div class="text-center py-20">
                     <div class="gold-line mx-auto mb-6"></div>
                     <h3 class="font-display text-2xl text-ink mb-2">Aún no tienes cursos</h3>

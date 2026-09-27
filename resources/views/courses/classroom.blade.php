@@ -51,8 +51,8 @@
                     <div class="w-px h-10 bg-white/10"></div>
                     <div class="text-center">
                         @php
-                            $statusLabel = $enrollment->status === 'completed' ? 'Completado' : 'Activo';
-                            $statusColor = $enrollment->status === 'completed' ? 'text-gold' : 'text-green-400';
+                            $statusLabel = $enrollment ? ($enrollment->status === 'completed' ? 'Completado' : 'Activo') : 'Docente / Admin';
+                            $statusColor = $enrollment ? ($enrollment->status === 'completed' ? 'text-gold' : 'text-green-400') : 'text-gold';
                         @endphp
                         <span class="block text-2xl font-bold {{ $statusColor }}">●</span>
                         <span class="text-[11px] uppercase tracking-wider font-semibold">{{ $statusLabel }}</span>
@@ -76,7 +76,7 @@
             @endif
 
             {{-- Certificate Download Banner --}}
-            @if ($enrollment->certificate)
+            @if ($enrollment?->certificate)
                 <div class="bg-white border border-gold/30 rounded-card p-5 mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 bg-gold/10 rounded-full flex items-center justify-center shrink-0">
@@ -243,7 +243,7 @@
                             </div>
                             <div class="flex justify-between">
                                 <dt class="text-gray-400">Estado</dt>
-                                <dd class="font-semibold {{ $enrollment->status === 'completed' ? 'text-gold' : 'text-green-600' }}">{{ ucfirst($statusLabel) }}</dd>
+                                <dd class="font-semibold {{ ($enrollment && $enrollment->status === 'completed') ? 'text-gold' : 'text-green-600' }}">{{ ucfirst($statusLabel) }}</dd>
                             </div>
                         </dl>
                     </div>

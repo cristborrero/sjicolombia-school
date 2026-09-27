@@ -18,13 +18,17 @@ class ClassroomController extends Controller
             ->where('slug', $slug)
             ->firstOrFail();
 
-        // Gate: only enrolled (active/completed) students may enter
+        $user = auth()->user();
+        $isTeacher = $user->isTeacher() && $course->teacher_id === $user->id;
+        $isAdmin = $user->isAdmin();
+
+        // Gate: only enrolled (active/completed) students, assigned teacher, or admin may enter
         $enrollment = $course->enrollments()
-            ->where('user_id', auth()->id())
+            ->where('user_id', $user->id)
             ->whereIn('status', ['active', 'completed'])
             ->first();
 
-        if (! $enrollment) {
+        if (! $enrollment && ! $isTeacher && ! $isAdmin) {
             return redirect()
                 ->route('courses.show', $course->slug)
                 ->with('error', 'Debes estar inscrito y con pago confirmado para acceder al aula virtual.');
@@ -57,12 +61,15 @@ class ClassroomController extends Controller
      */
     public function downloadMaterial(CourseMaterial $material)
     {
+        $user = auth()->user();
         $course = $material->course;
 
-        $hasAccess = $course->enrollments()
-            ->where('user_id', auth()->id())
-            ->whereIn('status', ['active', 'completed'])
-            ->exists();
+        $hasAccess = $user->isAdmin()
+            || ($user->isTeacher() && $course->teacher_id === $user->id)
+            || $course->enrollments()
+                ->where('user_id', $user->id)
+                ->whereIn('status', ['active', 'completed'])
+                ->exists();
 
         if (! $hasAccess) {
             abort(403, 'No tienes acceso a este material.');
