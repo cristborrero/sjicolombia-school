@@ -72,8 +72,14 @@
                 $slideLogoUrl   = $shouldShowLogo ? $heroSettings->effective_logo_url : null;
             @endphp
             <div
-                class="{{ $index === 0 ? 'relative flex-1' : 'absolute inset-0' }} w-full min-h-[inherit] flex flex-col justify-center transition-opacity duration-1000 ease-in-out"
+                class="{{ $index === 0 ? 'relative flex-1' : 'absolute inset-0' }} w-full min-h-[inherit] flex flex-col justify-center"
                 x-show="current === {{ $index }}"
+                x-transition:enter="transition-opacity duration-1000 ease-in-out"
+                x-transition:enter-start="opacity-0"
+                x-transition:enter-end="opacity-100"
+                x-transition:leave="transition-opacity duration-1000 ease-in-out"
+                x-transition:leave-start="opacity-100"
+                x-transition:leave-end="opacity-0"
                 x-cloak
                 role="group"
                 aria-roledescription="slide"
